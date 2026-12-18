@@ -39,7 +39,43 @@
 ### Step 12: 
   Stop
 # Program:
+```
+#include<stdio.h>
+
+void swapv(int x, int y)
+{
+int temp = x; 
+x = y; 
+y = temp;
+printf("Inside swapv: a = %d, b = %d\n", x, y);
+}
+
+void swapr(int *x, int *y)
+{
+int temp = *x; 
+*x = *y; 
+*y = temp; 
+printf("Inside swapr: a = %d, b = %d\n", *x, *y);
+}
+
+int main()
+{
+int a = 10, b = 20;
+
+printf("Before swapv: a = %d, b = %d\n", a, b);
+swapv(a, b);
+printf("After swapv: a = %d, b = %d\n", a, b);
+
+printf("Before swapr: a = %d, b = %d\n", a, b);
+swapr(&a, &b);
+printf("After swapr: a = %d, b = %d\n", a, b);
+
+return 0;
+}
+```
 # Output:
+<img width="250" height="142" alt="image" src="https://github.com/user-attachments/assets/920a2d3a-7e13-4105-99a6-bac7acd67556" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,10 +113,38 @@
 ### Step 10:
   Stop
 # Program:
+```
+#include <stdio.h>
+
+int fibo(int x)
+
+{
+if (x == 0 || x == 1) 
+return x;
+else 
+return fibo(x - 1) + fibo(x - 2); 
+}
+
+int main()
+{
+int n, i;
+printf("Enter the number of terms: "); 
+scanf("%d", &n);
+printf("Fibonacci series of %d terms:\n", n);
+
+for (i = 0; i < n; i++)
+{
+printf("%d ", fibo(i));
+}
+
+return 0;
+}
+```
 # Output:
+<img width="275" height="77" alt="image" src="https://github.com/user-attachments/assets/41ed5a01-a9b6-48a8-ae1c-d8b2bb5d6e3d" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
-
 
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd-M5
 # IAPR-5- Module 5 - FoC
@@ -119,7 +183,36 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+```
+#include<stdio.h>
+
+void printEvenOdd(int cur, int limit)
+{
+if(cur > limit) 
+return; 
+if(cur == limit)
+printf("%d", cur); 
+else 
+printf("%d, ", cur); 
+printEvenOdd(cur + 2, limit);
+}
+
+int main()
+{
+int lowerLimit, upperLimit; 
+scanf("%d", &lowerLimit);
+scanf("%d", &upperLimit);
+
+printf("Numbers in the given range:\n");
+printEvenOdd(lowerLimit, upperLimit);
+printf("\n");
+
+return 0;
+}
+```
 # Output:
+<img width="272" height="107" alt="image" src="https://github.com/user-attachments/assets/c140c074-59ca-488f-87a1-a607d8384f92" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +254,39 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+```
+#include<stdio.h>
+#include<stdlib.h>
+
+int main()
+{
+int *ptr, n, i, sum = 0;
+
+scanf("%d", &n);
+
+ptr = (int*) calloc(n, sizeof(int));
+if(ptr == NULL){
+printf("Memory allocation failed\n");
+return 1;
+}
+
+for(i = 0; i < n; i++){
+scanf("%d", ptr + i);
+}
+
+for(i = 0; i < n; i++){
+sum += *(ptr + i);
+}
+
+printf("Sum = %d\n", sum);
+
+free(ptr);
+return 0;
+}
+```
 # Output:
+<img width="102" height="162" alt="image" src="https://github.com/user-attachments/assets/ebd8e4af-4ef2-4495-b6a9-f68fbeb39ad7" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +322,32 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+```
+#include<stdio.h>
+
+void displayArray(int *arr, int size)
+{
+for(int i = 0; i < size; i++)
+{
+printf("%d ", *(arr + i));
+} 
+printf("\n");
+}
+
+int main(){ int arr[5], i;
+
+for(i = 0; i < 5; i++){
+scanf("%d", &arr[i]);
+}
+
+printf("Array elements:\n");
+displayArray(arr, 5);
+
+return 0;
+}
+```
 # Output:
+<img width="153" height="157" alt="image" src="https://github.com/user-attachments/assets/b3a8c8e4-aee9-4cb9-9df8-fa531c16cfda" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
